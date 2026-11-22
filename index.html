@@ -1,17 +1,24 @@
 <!DOCTYPE html>
+<!--
+  TRAINING CONTEXT (not shown on the page)
+  - Lifts twice a week, upper body only: Day A and Day B, 2–3 days apart (e.g. Monday and Thursday).
+  - Plays football one day a week, which covers legs, so there is no leg training in this plan.
+  - Natural lifter: protein and creatine only.
+  - Priority: shoulders and traps over chest. That's why shoulder press leads Day A and shrugs lead Day B.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1220">
-<title>Push / Pull Logbook</title>
+<title>Upper A / B Logbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0B1220; --bg2:#101a2e; --surface:rgba(20,30,52,.82); --field:#0E1728; --ink:#E9F0FA; --muted:#8A9AB4; --line:rgba(140,170,220,.16);
-  --push:#FF3D5A; --pull:#22D3EE; --accent:var(--push);
+  --da:#FF3D5A; --db:#22D3EE; --accent:var(--da);
   --good:#39E58C; --warn:#FFB020; --grid:rgba(120,160,230,.06);
   color-scheme:dark;
   box-sizing:border-box;
@@ -21,16 +28,16 @@
 @media (prefers-color-scheme:light){
   :root:not([data-theme="dark"]){
     --bg:#E9EEF6; --bg2:#DCE4F0; --surface:rgba(255,255,255,.9); --field:#F2F5FA; --ink:#0F1A2C; --muted:#56657C; --line:rgba(30,50,90,.14);
-    --push:#E0193A; --pull:#0891B2; --good:#15985A; --warn:#B76E00; --grid:rgba(30,60,120,.06);
+    --da:#E0193A; --db:#0891B2; --good:#15985A; --warn:#B76E00; --grid:rgba(30,60,120,.06);
     color-scheme:light;
   }
 }
 :root[data-theme="light"]{
   --bg:#E9EEF6; --bg2:#DCE4F0; --surface:rgba(255,255,255,.9); --field:#F2F5FA; --ink:#0F1A2C; --muted:#56657C; --line:rgba(30,50,90,.14);
-  --push:#E0193A; --pull:#0891B2; --good:#15985A; --warn:#B76E00; --grid:rgba(30,60,120,.06);
+  --da:#E0193A; --db:#0891B2; --good:#15985A; --warn:#B76E00; --grid:rgba(30,60,120,.06);
   color-scheme:light;
 }
-body.pull{--accent:var(--pull)}
+body.b{--accent:var(--db)}
 *,*::before,*::after{box-sizing:border-box}
 html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 150px)}
 body{margin:0;min-height:100%;color:var(--ink);font-family:"Rajdhani","Arial Narrow",system-ui,sans-serif;font-size:17px;font-weight:500;line-height:1.35;-webkit-text-size-adjust:100%;
@@ -48,9 +55,9 @@ h1{font-family:"Chakra Petch","Rajdhani",sans-serif;font-weight:700;font-size:24
 .toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .toggle button{position:relative;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 12px;text-align:left;cursor:pointer;font:inherit;
   clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
-.toggle .dn{display:block;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:18px;letter-spacing:1px}
+.toggle .dn{display:block;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:16px;letter-spacing:.5px;white-space:nowrap}
 .toggle .dc{display:block;font-size:14px;font-weight:600}
-.toggle button[data-day="push"]{--c:var(--push)} .toggle button[data-day="pull"]{--c:var(--pull)}
+.toggle button[data-day="a"]{--c:var(--da)} .toggle button[data-day="b"]{--c:var(--db)}
 .toggle button[aria-pressed="true"]{color:var(--ink);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c),0 0 18px color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
 .toggle button[aria-pressed="true"] .dn{color:var(--c)}
 .toggle button.complete .dc{color:var(--good)}
@@ -77,31 +84,35 @@ details.tech[open] summary::after{content:"–"}
 .ex h2{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:19px;letter-spacing:.5px;line-height:1.15;margin:0}
 .excount{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
 .ex.done .excount{color:var(--good)}
-.ex .note{color:var(--muted);font-size:15px;margin:2px 0 2px}
-.set{display:grid;grid-template-columns:1fr auto;gap:8px 10px;padding:12px 0;border-top:1px solid var(--line)}
-.set:first-of-type{border-top:0}
-.label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;font-size:17px}
+.ex .note{color:var(--muted);font-size:15px;margin:4px 0 0}
+.ex .note b{color:var(--ink)}
+.wrow{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin:12px 0 0}
+.wrow>span{font-size:15px;font-weight:700;color:var(--muted)}
+.sets{margin-top:12px;border-top:1px solid var(--line)}
+.set{display:grid;grid-template-columns:1fr minmax(150px,44%);grid-template-areas:"label reps" "status reps";gap:4px 10px;align-items:center;padding:12px 0}
+.set+.set{border-top:1px solid var(--line)}
+.label{grid-area:label;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;font-size:17px}
 .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--muted);background:transparent;flex:none;padding:0;cursor:pointer;color:transparent;font:700 16px/1 "Chakra Petch",sans-serif;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .set.filled .dot{border-color:var(--accent);background:var(--accent);color:var(--bg);box-shadow:0 0 10px var(--accent)}
 .range{font-weight:600;color:var(--muted)}
-.chip{font:700 12px "Chakra Petch",sans-serif;letter-spacing:.5px;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:1px 6px}
-.status{font-size:15px;font-weight:700;text-align:right;min-height:20px}
+.chip{font:700 12px "Chakra Petch",sans-serif;letter-spacing:.5px;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.chip.f{color:var(--warn);border-color:var(--warn)}
+.rest{font-size:14px;font-weight:600;color:var(--muted)}
+.status{grid-area:status;font-size:15px;font-weight:700;min-height:20px}
 .status.add{color:var(--good)} .status.low{color:var(--warn)} .status.keep{color:var(--muted)}
-.inputs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.field>span{font-size:14px;font-weight:600;color:var(--muted)}
+.set .stepper{grid-area:reps}
 .stepper{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field);min-width:0}
-.set.filled .reps .stepper{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.set.filled .stepper{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
 .step{flex:none;width:50px;min-height:56px;border:0;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink);font-size:30px;font-weight:500;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .step:active{background:color-mix(in srgb,var(--accent) 38%,transparent)}
 input{flex:1;width:100%;min-width:0;border:0;background:transparent;color:var(--ink);font:700 21px "Chakra Petch",sans-serif;text-align:center;padding:0}
-input::placeholder{color:var(--muted)}
-.hint{grid-column:1/-1;font-size:15px;font-weight:600;color:var(--muted)}
-.hint.ok{color:var(--good)} .hint.over{color:var(--warn)}
+input::placeholder{color:var(--muted);opacity:.7}
+.verdict{font-size:15px;font-weight:700;color:var(--muted);padding:10px 0 10px;border-top:1px solid var(--line)}
+.verdict.up{color:var(--good)} .verdict.down{color:var(--warn)}
 .actions{display:grid;gap:10px;margin-top:22px;text-align:center}
 .newsess{font:700 17px "Chakra Petch",sans-serif;letter-spacing:.5px;color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:1px solid var(--accent);border-radius:14px;padding:14px;cursor:pointer;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 25%,transparent)}
 .reset{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer;padding:8px}
-.toggle button:focus-visible,.step:focus-visible,input:focus-visible,summary:focus-visible,.reset:focus-visible,.newsess:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toggle button:focus-visible,.step:focus-visible,input:focus-visible,summary:focus-visible,.reset:focus-visible,.newsess:focus-visible,.dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .newsess.armed{background:color-mix(in srgb,var(--warn) 22%,var(--surface));border-color:var(--warn);box-shadow:0 0 18px color-mix(in srgb,var(--warn) 35%,transparent)}
 .reset.armed{color:var(--warn)}
 .timerbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--accent);box-shadow:0 -6px 24px color-mix(in srgb,var(--accent) 25%,transparent)}
@@ -114,7 +125,6 @@ input::placeholder{color:var(--muted)}
 .timerbar.go{border-top-color:var(--good);box-shadow:0 -6px 28px color-mix(in srgb,var(--good) 35%,transparent)}
 .timerbar.go .tb-time{color:var(--good)} .timerbar.go .tb-bar i{background:var(--good);box-shadow:0 0 10px var(--good)}
 body.has-timer .wrap{padding-bottom:140px}
-.rest{font-size:14px;font-weight:600;color:var(--muted)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){
   .bar i{transition:width .35s ease}
@@ -125,23 +135,33 @@ body.has-timer .wrap{padding-bottom:140px}
 <body>
 <div class="wrap">
   <header>
-    <h1>PUSH / PULL LOGBOOK</h1>
+    <h1>UPPER A / B LOGBOOK</h1>
     <div class="toggle" role="group" aria-label="Training day">
-      <button type="button" data-day="push" aria-pressed="true"><span class="dn">Day 1: Push</span><span class="dc" id="c-push"></span></button>
-      <button type="button" data-day="pull" aria-pressed="false"><span class="dn">Day 2: Pull</span><span class="dc" id="c-pull"></span></button>
+      <button type="button" data-day="a" aria-pressed="true"><span class="dn">Day A: Shoulders</span><span class="dc" id="c-a"></span></button>
+      <button type="button" data-day="b" aria-pressed="false"><span class="dn">Day B: Traps</span><span class="dc" id="c-b"></span></button>
     </div>
     <div class="prog"><div class="bar"><i id="bar"></i></div><span class="ptext" id="ptext"></span></div>
   </header>
 
   <details class="tech">
-    <summary>What LP, RP and DS mean</summary>
+    <summary>How this plan works</summary>
     <dl>
-      <dt><span class="chip">LP</span> Lengthened partials</dt>
-      <dd>When you can’t do another full rep, keep going with 3–5 half reps in the stretched part of the movement, like the bottom half of a curl or press.</dd>
-      <dt><span class="chip">RP</span> Rest-pause</dt>
-      <dd>After failure, rest 15 seconds, then do as many reps as you can with the same weight. Do this once more.</dd>
-      <dt><span class="chip">DS</span> Drop set</dt>
-      <dd>After failure, lower the weight by about 25–30% and go to failure again straight away.</dd>
+      <dt>Straight sets</dt>
+      <dd>Every working set uses the same weight. No back-off sets, no drop sets. Warm-ups don’t count as sets.</dd>
+      <dt><span class="chip">1 SHORT</span> Stop one rep short</dt>
+      <dd>End the set with one good rep left in the tank.</dd>
+      <dt><span class="chip f">FAILURE</span> Go to failure</dt>
+      <dd>Keep going until you can’t do another clean rep. On bench, keep your spotter ready.</dd>
+      <dt>Warm-ups</dt>
+      <dd>Only before the first lift of the day: 2 minutes of shoulder circles and light band pull-aparts, then one set of 8 at about 50% and one set of 3 at about 75% of your working weight.</dd>
+      <dt>Progression</dt>
+      <dd>When every set hits the top of the rep range, add weight next time. Each exercise tells you when.</dd>
+      <dt>Rest</dt>
+      <dd>The rest timer starts when you log a set: 2–3 minutes on the big lifts, 60–90 seconds on isolation work.</dd>
+      <dt>Supersets</dt>
+      <dd>Reverse pec deck and overhead triceps extension are paired: one set of each back to back, then rest. The timer follows the pair.</dd>
+      <dt>Spacing and deload</dt>
+      <dd>Leave 2–3 days between Day A and Day B. Every 6–8 weeks, take a lighter week with half the sets.</dd>
     </dl>
   </details>
 
@@ -161,43 +181,65 @@ body.has-timer .wrap{padding-bottom:140px}
   <div class="tb-bar"><i id="tbf"></i></div>
 </div>
 <script>
+/* Plan fields: n name, sets, mn–mx rep range, e effort ("rir" = all sets 1 short, "fail" = all to failure,
+   "last" = last set to failure), rest seconds between sets, step kg for the +/- buttons, w starting weight,
+   warm = warm-ups before this lift, note = coaching cue. */
 const PLAN={
- push:[
-  {n:"Incline Smith Press",c:1,note:"3 light warm-up sets first",s:[["Top",5,9,"",25],["Back-off 1",12,15,"",17.5],["Back-off 2",12,15,"",17.5]]},
-  {n:"Machine Flat Press",c:1,note:"1–2 light warm-up sets first",s:[["Top",6,10,"",67.5],["Back-off 1",12,15,"",50],["Back-off 2",12,15,"LP",50]]},
-  {n:"Machine Shoulder Press",c:1,note:"1–2 light warm-up sets first",s:[["Top",6,10,"",19.5],["Back-off",12,15,"",12.5]]},
-  {n:"Cable Lateral Raises",s:[["Set 1",15,20,"",5],["Set 2",15,20,"",5],["Set 3",15,20,"LP",5]]},
-  {n:"Skull Crushers",s:[["Top",8,10,"",4],["Back-off",12,15,"",3]]},
-  {n:"Tricep Pushdown",s:[["Set 1",12,15,"",""],["Set 2",12,15,"DS",""]]}
+ a:[
+  {id:"press",n:"Seated Dumbbell Shoulder Press",sets:3,mn:8,mx:10,e:"last",rest:150,step:2,w:"",warm:1},
+  {id:"lat",n:"Cable Lateral Raises (heavier)",sets:3,mn:10,mx:12,e:"fail",rest:75,step:1,w:5,note:"Cable at hip height or lower. Stand slightly in front so it pulls from behind you."},
+  {id:"shrug",n:"Shrugs",sets:3,mn:10,mx:15,e:"last",rest:90,step:2.5,w:"",note:"Barbell or dumbbells. Hold 1–2 seconds at the top of every rep."},
+  {id:"csrow",n:"Chest-Supported Row",sets:2,mn:8,mx:10,e:"rir",rest:120,step:2.5,w:"",note:"Elbows tucked, pull toward your hips for the lower lats."},
+  {id:"bench",n:"Flat Bench Press",sets:2,mn:6,mx:8,e:"rir",rest:150,step:2.5,w:"",note:"Have your spotter ready."},
+  {id:"pdwide",n:"Lat Pulldown, Wide Overhand Grip",sets:2,mn:10,mx:12,e:"rir",rest:90,step:2.5,w:56},
+  {id:"revfly",n:"Reverse Pec Deck",sets:2,mn:15,mx:20,e:"fail",rest:75,step:2.5,w:"",ss:1,note:"<b>Superset</b> with the triceps extension: one set of each back to back, then rest. Lead with your elbows, don’t squeeze your shoulder blades together."},
+  {id:"ohext",n:"Overhead Cable Triceps Extension",sets:2,mn:10,mx:15,e:"fail",rest:75,step:2.5,w:"",note:"<b>Superset</b> with reverse pec deck. Rest after this one."},
+  {id:"curl",n:"Incline Dumbbell Curls (heavier)",sets:2,mn:8,mx:10,e:"fail",rest:75,step:2,w:10}
  ],
- pull:[
-  {n:"Lat Pulldown",c:1,note:"3 light warm-up sets first",s:[["Top",5,9,"",70],["Back-off 1",12,15,"",56],["Back-off 2",12,15,"LP",56]]},
-  {n:"T-Bar / Machine Row",c:1,note:"1–2 light warm-up sets first",s:[["Top",6,10,"",30],["Back-off 1",12,15,"",15],["Back-off 2",12,15,"",15]]},
-  {n:"Single Arm Row",c:1,s:[["Set 1",10,12,"",25],["Set 2",10,12,"",25],["Set 3",10,12,"",25]]},
-  {n:"Face Pulls",s:[["Set 1",15,20,"",25],["Set 2",15,20,"RP",25]]},
-  {n:"Lateral Raises",s:[["Set 1",15,20,"",5],["Set 2",15,20,"LP",5]]},
-  {n:"Hammer Curls",s:[["Top",8,10,"",15],["Back-off",12,15,"",10]]},
-  {n:"Incline DB Curls",s:[["Set 1",10,12,"",10],["Set 2",10,12,"LP",10]]}
+ b:[
+  {id:"shrug",n:"Shrugs",sets:3,mn:10,mx:15,e:"last",rest:120,step:2.5,w:"",warm:1,note:"Barbell or dumbbells. Hold 1–2 seconds at the top of every rep."},
+  {id:"pdclose",n:"Lat Pulldown, Close Neutral Grip",sets:3,mn:6,mx:10,e:"rir",rest:150,step:2.5,w:"",note:"V-bar. Elbows tight to your sides, drive them down toward your back pockets."},
+  {id:"lat",n:"Cable Lateral Raises (lighter)",sets:3,mn:15,mx:20,e:"fail",rest:60,step:1,w:5},
+  {id:"face",n:"Face Pulls",sets:3,mn:15,mx:20,e:"fail",rest:60,step:2.5,w:25},
+  {id:"incpress",n:"Incline Dumbbell Press",sets:3,mn:8,mx:10,e:"last",rest:120,step:2,w:""},
+  {id:"widerow",n:"Seated Cable Row, Wide Grip",sets:1,mn:10,mx:12,e:"rir",rest:90,step:2.5,w:"",note:"Elbows flared, squeeze your upper back and rear delts."},
+  {id:"pushdown",n:"Triceps Pushdown",sets:2,mn:10,mx:15,e:"fail",rest:75,step:2.5,w:""},
+  {id:"curl",n:"Incline Dumbbell Curls (lighter)",sets:2,mn:12,mx:15,e:"fail",rest:60,step:2,w:10}
  ]
 };
-const KEY="pushpull-logbook-v1";
+const WARM="2 minutes of shoulder circles and band pull-aparts, then 8 reps at about 50% and 3 reps at about 75% of your working weight.";
+const KEY="upper-ab-logbook-v1";
 let data={};
 try{data=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){data={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-let day="push";
-try{day=localStorage.getItem(KEY+"-day")||"push"}catch(e){}
-if(!PLAN[day])day="push";
+/* Saved data is keyed by exercise id ("a-press-0"), so reordering the plan never mixes up logs.
+   One-time move of anything saved by the first version, which keyed by position ("a-0-0"). */
+(function migrate(){
+  if(data._v===2)return;
+  const OLD={a:["press","lat","csrow","bench","pdwide","ohext","curl"],b:["shrug","pdclose","lat","face","incpress","widerow","pushdown","curl"]};
+  const out={_v:2};
+  Object.keys(data).forEach(k=>{
+    const m=/^([ab])-(\d+)(-\d+)?$/.exec(k),id=m&&OLD[m[1]][+m[2]];
+    if(id)out[`${m[1]}-${id}${m[3]||""}`]=data[k];else out[k]=data[k];
+  });
+  data=out;save();
+})();
+let day="a";
+try{day=localStorage.getItem(KEY+"-day")||"a"}catch(e){}
+if(!PLAN[day])day="a";
 const list=document.getElementById("list");
 const has=v=>v!==undefined&&v!==null&&String(v).trim()!=="";
 const isDone=x=>!!x&&(x.done!==undefined?!!x.done:has(x.r));
+const num=v=>parseFloat(String(v??"").replace(",","."));
+const DAYS={a:"Day A",b:"Day B"};
 
 function counts(d){
   let done=0,total=0;
-  PLAN[d].forEach((ex,i)=>ex.s.forEach((_,j)=>{total++;const x=data[`${d}-${i}-${j}`];if(isDone(x))done++}));
+  PLAN[d].forEach(ex=>{for(let j=0;j<ex.sets;j++){total++;if(isDone(data[`${d}-${ex.id}-${j}`]))done++}});
   return {done,total};
 }
 function updateProgress(){
-  ["push","pull"].forEach(d=>{
+  Object.keys(PLAN).forEach(d=>{
     const {done,total}=counts(d);
     const el=document.getElementById("c-"+d);
     el.textContent=done===total?`All ${total} sets done`:`${done} of ${total} sets`;
@@ -207,92 +249,115 @@ function updateProgress(){
   document.getElementById("bar").style.width=(total?done/total*100:0)+"%";
   document.getElementById("ptext").innerHTML=`<b>${done}</b>/${total} logged`;
 }
-function status(el,reps,mn,mx){
-  if(!has(reps)||isNaN(reps)){el.textContent="";el.className="status";return}
-  const r=Number(reps);
-  if(r>=mx){el.textContent="Add weight next time";el.className="status add"}
-  else if(r<mn){el.textContent="Lower the weight";el.className="status low"}
-  else{el.textContent="Keep this weight";el.className="status keep"}
+function setStatus(el,r,p,mn,mx){
+  let txt="",cls="status";
+  if(has(r)&&!isNaN(r)){
+    const n=Number(r);
+    if(n>=mx){txt="Top of range";cls+=" add"}
+    else if(n<mn){txt="Below range";cls+=" low"}
+    else{txt="In range";cls+=" keep"}
+  }else if(has(p)){txt=`Last time: ${p}`;cls+=" keep"}
+  el.textContent=txt;el.className=cls;
 }
+const judge=(a,mn,mx)=>a.some(x=>Number(x)<mn)?"down":a.every(x=>Number(x)>=mx)?"up":"keep";
+
 function render(){
-  document.body.classList.toggle("pull",day==="pull");
+  document.body.classList.toggle("b",day==="b");
   document.querySelectorAll(".toggle button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.day===day));
   list.innerHTML="";
-  PLAN[day].forEach((ex,i)=>{
+  const plan=PLAN[day];
+  plan.forEach((ex,i)=>{
+    const wk=`${day}-${ex.id}`;
+    const wd=data[wk]||{};
+    const w0=wd.w!==undefined?wd.w:ex.w;
     const card=document.createElement("section");card.className="ex";
-    card.innerHTML=`<div class="exhead"><h2>${ex.n}</h2><span class="excount"></span></div>${ex.note?`<p class="note">${ex.note}</p>`:""}`;
+    card.innerHTML=`<div class="exhead"><h2>${ex.n}</h2><span class="excount"></span></div>
+      ${ex.warm?`<p class="note"><b>Warm-ups:</b> ${WARM}</p>`:""}
+      ${ex.note?`<p class="note">${ex.note}</p>`:""}
+      <label class="wrow"><span>Weight (kg)</span>
+        <div class="stepper">
+          <button type="button" class="step" aria-label="Decrease weight">−</button>
+          <input inputmode="decimal" value="${w0}" placeholder="–" aria-label="${ex.n} weight">
+          <button type="button" class="step" aria-label="Increase weight">+</button>
+        </div></label>
+      <div class="sets"></div>
+      <div class="verdict" hidden></div>`;
+    const wIn=card.querySelector(".wrow input");
+    const [wMinus,wPlus]=card.querySelectorAll(".wrow .step");
+    const setsEl=card.querySelector(".sets"),verdict=card.querySelector(".verdict");
+    const putW=()=>{data[wk]={...(data[wk]||{}),w:wIn.value.replace(",",".")};save();card._check()};
+    const bumpW=dir=>{const v=num(wIn.value)||0;wIn.value=Math.max(0,Math.round((v+dir*ex.step)*100)/100);putW()};
+    wIn.addEventListener("input",putW);
+    wMinus.addEventListener("click",()=>bumpW(-1));
+    wPlus.addEventListener("click",()=>bumpW(1));
+
     const rows=[];
-    ex.s.forEach(([lab,mn,mx,tech,w0],j)=>{
-      const lastSet=j===ex.s.length-1,nextEx=PLAN[day][i+1];
-      let restS=/^Top/.test(lab)?180:ex.c?150:90;
-      if(lastSet)restS=nextEx?Math.max(restS,120):0;
-      const nextLab=!lastSet?`${ex.n}, ${ex.s[j+1][0]}`:(nextEx?nextEx.n:"");
-      const id=`${day}-${i}-${j}`;
+    for(let j=0;j<ex.sets;j++){
+      const last=j===ex.sets-1,next=plan[i+1],prev=plan[i-1];
+      const fail=ex.e==="fail"||(ex.e==="last"&&last);
+      let restS=last?(next?Math.max(ex.rest,90):0):ex.rest;
+      let nextLab=last?(next?next.n:""):`${ex.n}, set ${j+2}`;
+      if(ex.ss&&next){restS=0;nextLab=`${next.n}, set ${j+1}`}            /* first half of a superset: go straight to the partner */
+      else if(prev&&prev.ss&&!last){nextLab=`${prev.n}, set ${j+2}`}      /* second half: rest, then back to the first exercise */
+      const id=`${day}-${ex.id}-${j}`;
       const d=data[id]||{};
-      const w=d.w!==undefined?d.w:w0;
       const row=document.createElement("div");row.className="set";
       row.innerHTML=`
-        <div class="label"><button type="button" class="dot" aria-label="Mark ${lab} done">✓</button>${lab} <span class="range">${mn}–${mx} reps</span>${tech?`<span class="chip">${tech}</span>`:""}${restS?`<span class="rest">Rest ${fmt(restS)}</span>`:""}</div>
+        <div class="label"><button type="button" class="dot" aria-label="Mark set ${j+1} done">✓</button>Set ${j+1} <span class="range">${ex.mn}–${ex.mx}</span><span class="chip${fail?" f":""}">${fail?"FAILURE":"1 SHORT"}</span>${restS?`<span class="rest">Rest ${fmt(restS)}</span>`:ex.ss?`<span class="rest">No rest</span>`:""}</div>
         <div class="status"></div>
-        <div class="inputs">
-          <label class="field"><span>Weight (kg)</span>
-            <div class="stepper">
-              <button type="button" class="step" aria-label="Decrease weight">−</button>
-              <input inputmode="decimal" value="${w}" placeholder="–" aria-label="${ex.n} ${lab} weight">
-              <button type="button" class="step" aria-label="Increase weight">+</button>
-            </div></label>
-          <label class="field reps"><span>Reps done</span>
-            <div class="stepper">
-              <button type="button" class="step" aria-label="One rep less">−</button>
-              <input inputmode="numeric" value="${d.r??""}" placeholder="–" aria-label="${ex.n} ${lab} reps">
-              <button type="button" class="step" aria-label="One rep more">+</button>
-            </div></label>
-        </div>
-        ${/^Back-off/.test(lab)?'<div class="hint" hidden></div>':''}`;
-      const [wIn,rIn]=row.querySelectorAll("input");
-      const [minus,plus,rMinus,rPlus]=row.querySelectorAll(".step");
-      const st=row.querySelector(".status");
-      const step=Number(w0)>=15?2.5:1;
+        <div class="stepper">
+          <button type="button" class="step" aria-label="One rep less">−</button>
+          <input inputmode="numeric" value="${d.r??""}" placeholder="${has(d.p)?d.p:"–"}" aria-label="${ex.n} set ${j+1} reps">
+          <button type="button" class="step" aria-label="One rep more">+</button>
+        </div>`;
+      const rIn=row.querySelector("input");
+      const [rMinus,rPlus]=row.querySelectorAll(".step");
+      const stEl=row.querySelector(".status");
       let done=isDone(d);
+      const st=()=>setStatus(stEl,rIn.value,(data[id]||{}).p,ex.mn,ex.mx);
       const put=()=>{
-        data[id]={w:wIn.value.replace(",","."),r:rIn.value,done};save();
+        data[id]={...(data[id]||{}),r:rIn.value,done};save();
         row.classList.toggle("filled",done);
         card._check();updateProgress();
       };
-      wIn.addEventListener("input",put);
-      rIn.addEventListener("input",()=>{done=has(rIn.value);put();status(st,rIn.value,mn,mx);done?startRest(restS,nextLab):stopRest()});
+      rIn.addEventListener("input",()=>{done=has(rIn.value);put();st();done?startRest(restS,nextLab):stopRest()});
       row.querySelector(".dot").addEventListener("click",()=>{done=!done;put();done?startRest(restS,nextLab):stopRest()});
-      const bump=dir=>{const v=parseFloat(wIn.value.replace(",","."))||0;wIn.value=Math.max(0,Math.round((v+dir*step)*10)/10);put()};
-      minus.addEventListener("click",()=>bump(-1));
-      plus.addEventListener("click",()=>bump(1));
-      const rBump=dir=>{const cur=has(rIn.value)?parseInt(rIn.value,10):NaN;rIn.value=isNaN(cur)?(dir>0?mn:Math.max(0,mn-1)):Math.max(0,cur+dir);done=true;put();status(st,rIn.value,mn,mx);startRest(restS,nextLab)};
+      const rBump=dir=>{
+        const cur=has(rIn.value)?parseInt(rIn.value,10):NaN;
+        const p=parseInt((data[id]||{}).p,10),base=isNaN(p)?ex.mn:p;
+        rIn.value=isNaN(cur)?(dir>0?base:Math.max(0,base-1)):Math.max(0,cur+dir);
+        done=true;put();st();startRest(restS,nextLab);
+      };
       rMinus.addEventListener("click",()=>rBump(-1));
       rPlus.addEventListener("click",()=>rBump(1));
-      status(st,d.r,mn,mx);
+      st();
       row.classList.toggle("filled",done);
-      if(/^Top/.test(lab))card._top={wIn,step};
-      if(/^Back-off/.test(lab))(card._bo=card._bo||[]).push({wIn,el:row.querySelector(".hint")});
       rows.push(row);
-      card.appendChild(row);
-    });
+      setsEl.appendChild(row);
+    }
+
     card._check=()=>{
-      const done=rows.filter(r=>r.classList.contains("filled")).length;
-      card.querySelector(".excount").textContent=`${done}/${rows.length}`;
-      card.classList.toggle("done",done===rows.length);
-      if(!card._top||!card._bo)return;
-      const t=parseFloat(card._top.wIn.value.replace(",","."));const sp=card._top.step;
-      card._bo.forEach(b=>{
-        if(!t){b.el.hidden=true;return}
-        const rd=x=>Math.round(x/sp)*sp;const lo=rd(t*0.65),hi=rd(t*0.8);
-        const range=lo===hi?`${lo} kg`:`${lo}–${hi} kg`;
-        const w=parseFloat(b.wIn.value.replace(",","."));
-        let msg,cls="hint";
-        if(isNaN(w)){msg=`Suggested: ${range}`}
-        else if(w>t*0.8+sp/2){msg=`Too heavy for a back-off. Try ${range}`;cls+=" over"}
-        else if(w<t*0.65-sp/2){msg=`Lighter than usual (${range}). Fine if you still fail in range`}
-        else{msg="Good back-off weight";cls+=" ok"}
-        b.el.textContent=msg;b.el.className=cls;b.el.hidden=false;
-      });
+      const filled=rows.filter(r=>r.classList.contains("filled")).length;
+      card.querySelector(".excount").textContent=`${filled}/${rows.length}`;
+      card.classList.toggle("done",filled===rows.length);
+      const cur=[],prev=[];
+      for(let j=0;j<ex.sets;j++){const x=data[`${day}-${ex.id}-${j}`]||{};cur.push(x.r);prev.push(x.p)}
+      let msg="",cls="verdict";
+      if(cur.every(has)){
+        const v=judge(cur,ex.mn,ex.mx);
+        if(v==="up"){msg=`Every set hit ${ex.mx}. Add ${ex.step} kg next time`;cls+=" up"}
+        else if(v==="down"){msg=`A set fell below ${ex.mn}. Go a little lighter next time`;cls+=" down"}
+        else msg="Keep this weight next time and beat your reps";
+      }else if(!cur.some(has)&&prev.every(has)){
+        const pw=num((data[wk]||{}).pw),wNow=num(wIn.value);
+        if(!isNaN(pw)&&wNow===pw){
+          const v=judge(prev,ex.mn,ex.mx);
+          if(v==="up"){msg=`Last time every set hit ${ex.mx}. Add ${ex.step} kg today`;cls+=" up"}
+          else if(v==="down"){msg="Last time a set fell short. Consider going a little lighter";cls+=" down"}
+          else msg="Same weight as last time. Beat your reps";
+        }else if(!isNaN(pw)&&wNow>pw){msg=`Up from ${pw} kg last time`;cls+=" up"}
+      }
+      verdict.textContent=msg;verdict.className=cls;verdict.hidden=!msg;
     };
     card._check();
     list.appendChild(card);
@@ -317,12 +382,24 @@ function twoTap(btn,label,ask,done,action){
     timer=setTimeout(()=>{btn.textContent=label},2000);
   });
 }
+/* New session: this session's reps become "last time", reps are cleared, weights stay. */
 twoTap(document.getElementById("newsess"),"Start new session",
-  ()=>`Tap again to start a new ${day==="push"?"Push":"Pull"} session`,"New session started",
-  ()=>{Object.keys(data).forEach(k=>{if(k.startsWith(day+"-")&&data[k])data[k].done=false});save();render();window.scrollTo({top:0})});
+  ()=>`Tap again to start a new ${DAYS[day]} session`,"New session started",
+  ()=>{
+    PLAN[day].forEach(ex=>{
+      const wk=`${day}-${ex.id}`,wd=data[wk]||{};
+      const w=wd.w!==undefined?wd.w:ex.w;
+      data[wk]={...wd,w,pw:w};
+      for(let j=0;j<ex.sets;j++){
+        const id=`${day}-${ex.id}-${j}`,x=data[id];
+        if(x)data[id]={p:has(x.r)?x.r:x.p,r:"",done:false};
+      }
+    });
+    stopRest();save();render();window.scrollTo({top:0});
+  });
 twoTap(document.getElementById("reset"),"Reset all to starting weights",
   ()=>"Tap again to reset everything","Reset done",
-  ()=>{data={};save();render();window.scrollTo({top:0})});
+  ()=>{data={_v:2};save();stopRest();render();window.scrollTo({top:0})});
 function fmt(s){s=Math.max(0,s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
 const tb=document.getElementById("timerbar"),tbl=document.getElementById("tbl"),tbt=document.getElementById("tbt"),tbf=document.getElementById("tbf");
 let timer={end:0,total:0,label:"",fired:false},tick,actx;
