@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <!--
   TRAINING CONTEXT (not shown on the page)
-  - Lifts twice a week, upper body only: Day A and Day B, 2–3 days apart (e.g. Monday and Thursday).
+  - Lifts twice a week, upper body only: Push and Pull, 2–3 days apart (e.g. Monday and Thursday).
   - Plays football one day a week, which covers legs, so there is no leg training in this plan.
   - Natural lifter: protein and creatine only.
-  - Priority: shoulders and traps over chest. That's why shoulder press leads Day A and shrugs lead Day B.
+  - Priority: shoulders and traps over chest. Lateral raises lead both days, shrugs finish both days.
+  - 2 working sets on every exercise, one warm-up set before the first lift.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1220">
-<title>Upper A / B Logbook</title>
+<title>Push / Pull Logbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
@@ -135,10 +136,10 @@ body.has-timer .wrap{padding-bottom:140px}
 <body>
 <div class="wrap">
   <header>
-    <h1>UPPER A / B LOGBOOK</h1>
+    <h1>PUSH / PULL LOGBOOK</h1>
     <div class="toggle" role="group" aria-label="Training day">
-      <button type="button" data-day="a" aria-pressed="true"><span class="dn">Day A: Shoulders</span><span class="dc" id="c-a"></span></button>
-      <button type="button" data-day="b" aria-pressed="false"><span class="dn">Day B: Traps</span><span class="dc" id="c-b"></span></button>
+      <button type="button" data-day="a" aria-pressed="true"><span class="dn">Push</span><span class="dc" id="c-a"></span></button>
+      <button type="button" data-day="b" aria-pressed="false"><span class="dn">Pull</span><span class="dc" id="c-b"></span></button>
     </div>
     <div class="prog"><div class="bar"><i id="bar"></i></div><span class="ptext" id="ptext"></span></div>
   </header>
@@ -147,21 +148,19 @@ body.has-timer .wrap{padding-bottom:140px}
     <summary>How this plan works</summary>
     <dl>
       <dt>Straight sets</dt>
-      <dd>Every working set uses the same weight. No back-off sets, no drop sets. Warm-ups don’t count as sets.</dd>
+      <dd>Every exercise has 2 working sets with the same weight. No back-off sets, no drop sets. The warm-up doesn’t count as a set.</dd>
       <dt><span class="chip">1 SHORT</span> Stop one rep short</dt>
       <dd>End the set with one good rep left in the tank.</dd>
       <dt><span class="chip f">FAILURE</span> Go to failure</dt>
       <dd>Keep going until you can’t do another clean rep. On bench, keep your spotter ready.</dd>
       <dt>Warm-ups</dt>
-      <dd>Only before the first lift of the day: 2 minutes of shoulder circles and light band pull-aparts, then one set of 8 at about 50% and one set of 3 at about 75% of your working weight.</dd>
+      <dd>One warm-up set, only before the first lift of the day: 8 reps at about 60% of your working weight.</dd>
       <dt>Progression</dt>
       <dd>When every set hits the top of the rep range, add weight next time. Each exercise tells you when.</dd>
       <dt>Rest</dt>
-      <dd>The rest timer starts when you log a set: 2–3 minutes on the big lifts, 60–90 seconds on isolation work.</dd>
-      <dt>Supersets</dt>
-      <dd>Reverse pec deck and overhead triceps extension are paired: one set of each back to back, then rest. The timer follows the pair.</dd>
+      <dd>The rest timer starts when you log a set: 2–2½ minutes on the big lifts, 60–90 seconds on isolation work.</dd>
       <dt>Spacing and deload</dt>
-      <dd>Leave 2–3 days between Day A and Day B. Every 6–8 weeks, take a lighter week with half the sets.</dd>
+      <dd>Leave 2–3 days between Push and Pull. Every 6–8 weeks, take a lighter week with 1 set per exercise.</dd>
     </dl>
   </details>
 
@@ -186,44 +185,30 @@ body.has-timer .wrap{padding-bottom:140px}
    warm = warm-ups before this lift, note = coaching cue. */
 const PLAN={
  a:[
-  {id:"press",n:"Seated Dumbbell Shoulder Press",sets:3,mn:8,mx:10,e:"last",rest:150,step:2,w:"",warm:1},
-  {id:"lat",n:"Cable Lateral Raises (heavier)",sets:3,mn:10,mx:12,e:"fail",rest:75,step:1,w:5,note:"Cable at hip height or lower. Stand slightly in front so it pulls from behind you."},
-  {id:"shrug",n:"Shrugs",sets:3,mn:10,mx:15,e:"last",rest:90,step:2.5,w:"",note:"Barbell or dumbbells. Hold 1–2 seconds at the top of every rep."},
-  {id:"csrow",n:"Chest-Supported Row",sets:2,mn:8,mx:10,e:"rir",rest:120,step:2.5,w:"",note:"Elbows tucked, pull toward your hips for the lower lats."},
+  {id:"lat",n:"Cable Lateral Raises",sets:2,mn:10,mx:12,e:"fail",rest:75,step:1,w:5,warm:1,note:"Cable at hip height or lower. Stand slightly in front so it pulls from behind you."},
+  {id:"press",n:"Seated Dumbbell Shoulder Press",sets:2,mn:8,mx:10,e:"last",rest:150,step:2,w:""},
+  {id:"incpress",n:"Incline Dumbbell Press",sets:2,mn:8,mx:10,e:"last",rest:120,step:2,w:""},
   {id:"bench",n:"Flat Bench Press",sets:2,mn:6,mx:8,e:"rir",rest:150,step:2.5,w:"",note:"Have your spotter ready."},
-  {id:"pdwide",n:"Lat Pulldown, Wide Overhand Grip",sets:2,mn:10,mx:12,e:"rir",rest:90,step:2.5,w:56},
-  {id:"revfly",n:"Reverse Pec Deck",sets:2,mn:15,mx:20,e:"fail",rest:75,step:2.5,w:"",ss:1,note:"<b>Superset</b> with the triceps extension: one set of each back to back, then rest. Lead with your elbows, don’t squeeze your shoulder blades together."},
-  {id:"ohext",n:"Overhead Cable Triceps Extension",sets:2,mn:10,mx:15,e:"fail",rest:75,step:2.5,w:"",note:"<b>Superset</b> with reverse pec deck. Rest after this one."},
-  {id:"curl",n:"Incline Dumbbell Curls (heavier)",sets:2,mn:8,mx:10,e:"fail",rest:75,step:2,w:10}
+  {id:"ohext",n:"Overhead Cable Triceps Extension",sets:2,mn:10,mx:15,e:"fail",rest:75,step:2.5,w:""},
+  {id:"pushdown",n:"Triceps Pushdown",sets:2,mn:10,mx:15,e:"fail",rest:75,step:2.5,w:""},
+  {id:"shrug",n:"Shrugs",sets:2,mn:10,mx:15,e:"last",rest:120,step:2.5,w:"",note:"Barbell or dumbbells. Hold 1–2 seconds at the top of every rep."}
  ],
  b:[
-  {id:"shrug",n:"Shrugs",sets:3,mn:10,mx:15,e:"last",rest:120,step:2.5,w:"",warm:1,note:"Barbell or dumbbells. Hold 1–2 seconds at the top of every rep."},
-  {id:"pdclose",n:"Lat Pulldown, Close Neutral Grip",sets:3,mn:6,mx:10,e:"rir",rest:150,step:2.5,w:"",note:"V-bar. Elbows tight to your sides, drive them down toward your back pockets."},
-  {id:"lat",n:"Cable Lateral Raises (lighter)",sets:3,mn:15,mx:20,e:"fail",rest:60,step:1,w:5},
-  {id:"face",n:"Face Pulls",sets:3,mn:15,mx:20,e:"fail",rest:60,step:2.5,w:25},
-  {id:"incpress",n:"Incline Dumbbell Press",sets:3,mn:8,mx:10,e:"last",rest:120,step:2,w:""},
-  {id:"widerow",n:"Seated Cable Row, Wide Grip",sets:1,mn:10,mx:12,e:"rir",rest:90,step:2.5,w:"",note:"Elbows flared, squeeze your upper back and rear delts."},
-  {id:"pushdown",n:"Triceps Pushdown",sets:2,mn:10,mx:15,e:"fail",rest:75,step:2.5,w:""},
-  {id:"curl",n:"Incline Dumbbell Curls (lighter)",sets:2,mn:12,mx:15,e:"fail",rest:60,step:2,w:10}
+  {id:"lat",n:"Cable Lateral Raises",sets:2,mn:10,mx:12,e:"fail",rest:75,step:1,w:5,warm:1,note:"Cable at hip height or lower. Stand slightly in front so it pulls from behind you."},
+  {id:"pdclose",n:"Lat Pulldown, Close Neutral Grip",sets:2,mn:6,mx:10,e:"rir",rest:150,step:2.5,w:"",note:"V-bar. Elbows tight to your sides, drive them down toward your back pockets."},
+  {id:"csrow",n:"Chest-Supported Row",sets:2,mn:8,mx:10,e:"rir",rest:120,step:2.5,w:"",note:"Elbows tucked, pull toward your hips for the lower lats."},
+  {id:"pdwide",n:"Lat Pulldown, Wide Overhand Grip",sets:2,mn:10,mx:12,e:"rir",rest:90,step:2.5,w:56},
+  {id:"revfly",n:"Reverse Pec Deck",sets:2,mn:15,mx:20,e:"fail",rest:75,step:2.5,w:"",note:"Lead with your elbows, don’t squeeze your shoulder blades together."},
+  {id:"curl",n:"Incline Dumbbell Curls",sets:2,mn:8,mx:12,e:"fail",rest:75,step:2,w:10},
+  {id:"shrug",n:"Shrugs",sets:2,mn:10,mx:15,e:"last",rest:120,step:2.5,w:"",note:"Barbell or dumbbells. Hold 1–2 seconds at the top of every rep."}
  ]
 };
-const WARM="2 minutes of shoulder circles and band pull-aparts, then 8 reps at about 50% and 3 reps at about 75% of your working weight.";
-const KEY="upper-ab-logbook-v1";
+const WARM="One set of 8 reps at about 60% of your working weight.";
+const KEY="push-pull-logbook-v1";
 let data={};
 try{data=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){data={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-/* Saved data is keyed by exercise id ("a-press-0"), so reordering the plan never mixes up logs.
-   One-time move of anything saved by the first version, which keyed by position ("a-0-0"). */
-(function migrate(){
-  if(data._v===2)return;
-  const OLD={a:["press","lat","csrow","bench","pdwide","ohext","curl"],b:["shrug","pdclose","lat","face","incpress","widerow","pushdown","curl"]};
-  const out={_v:2};
-  Object.keys(data).forEach(k=>{
-    const m=/^([ab])-(\d+)(-\d+)?$/.exec(k),id=m&&OLD[m[1]][+m[2]];
-    if(id)out[`${m[1]}-${id}${m[3]||""}`]=data[k];else out[k]=data[k];
-  });
-  data=out;save();
-})();
+/* Saved data is keyed by exercise id ("a-press-0"), so reordering the plan never mixes up logs. */
 let day="a";
 try{day=localStorage.getItem(KEY+"-day")||"a"}catch(e){}
 if(!PLAN[day])day="a";
@@ -231,7 +216,7 @@ const list=document.getElementById("list");
 const has=v=>v!==undefined&&v!==null&&String(v).trim()!=="";
 const isDone=x=>!!x&&(x.done!==undefined?!!x.done:has(x.r));
 const num=v=>parseFloat(String(v??"").replace(",","."));
-const DAYS={a:"Day A",b:"Day B"};
+const DAYS={a:"Push",b:"Pull"};
 
 function counts(d){
   let done=0,total=0;
